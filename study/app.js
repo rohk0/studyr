@@ -13,7 +13,7 @@ const LS_SETTINGS  = 'studyr.settings.v1';
 // Holds the API key server-side so it's never exposed in the public site.
 // Paste your deployed Worker URL here after deploying worker/worker.js.
 // Example: 'https://studyr-proxy.rohk0.workers.dev'
-const BUILTIN_PROXY_URL = '';
+const BUILTIN_PROXY_URL = 'https://studyr-proxy.drrahul1978.workers.dev';
 
 // ---------- state ----------
 let notebooks = loadNotebooks();
