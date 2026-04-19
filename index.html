@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw — Your Personal AI Server</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <span class="logo-icon">&#129438;</span>
+        <span class="logo-text">OpenClaw</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#setup">Get Started</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="https://github.com/openclaw/openclaw" target="_blank" class="btn btn-outline btn-sm">GitHub</a></li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div class="badge">Open Source &middot; Self-Hosted &middot; Private</div>
+      <h1>Your AI assistant<br>that actually <span class="gradient-text">does things.</span></h1>
+      <p class="hero-sub">OpenClaw is a personal AI server you run on your own hardware. It clears your inbox, manages your calendar, sends emails, and automates your digital life &mdash; all while keeping your data under your control.</p>
+      <div class="hero-actions">
+        <a href="#setup" class="btn btn-primary">Get Started</a>
+        <a href="#features" class="btn btn-ghost">Learn More &darr;</a>
+      </div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">terminal</span>
+        </div>
+        <pre class="terminal-body"><code><span class="t-prompt">$</span> docker run -d --name openclaw \
+    -p 3000:3000 \
+    -v openclaw-data:/data \
+    openclaw/openclaw:latest
+
+<span class="t-success">&#10003;</span> OpenClaw is running at <span class="t-link">http://localhost:3000</span>
+<span class="t-dim">Connected: WhatsApp, Telegram, Slack</span>
+<span class="t-dim">Agent ready. Waiting for messages...</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything you need in a personal AI</h2>
+        <p>One server. Every messaging platform. Total privacy.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128274;</div>
+          <h3>Self-Hosted & Private</h3>
+          <p>Your data never leaves your infrastructure. Run on a $5/mo VPS or your own hardware at home.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128172;</div>
+          <h3>Multi-Platform Messaging</h3>
+          <p>Connect WhatsApp, Telegram, Slack, Discord, Signal, iMessage, Teams, and Google Chat from one place.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9889;</div>
+          <h3>Agentic Actions</h3>
+          <p>Not just chat &mdash; OpenClaw sends emails, manages your calendar, checks you in for flights, and more.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129513;</div>
+          <h3>Plugin Ecosystem</h3>
+          <p>Extend with community plugins or write your own. Connect any API, automate any workflow.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128640;</div>
+          <h3>One-Command Deploy</h3>
+          <p>Docker-first architecture. Get running in under 60 seconds with a single command.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129504;</div>
+          <h3>Memory & Context</h3>
+          <p>Persistent memory across sessions. OpenClaw learns your preferences and gets smarter over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture Section -->
+  <section class="architecture">
+    <div class="container">
+      <div class="section-header">
+        <h2>How it works</h2>
+        <p>A clean, modular architecture built for reliability.</p>
+      </div>
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-label">You</div>
+          <div class="arch-desc">WhatsApp, Telegram, Slack, Discord, Signal &hellip;</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node highlight">
+          <div class="arch-label">Gateway</div>
+          <div class="arch-desc">WebSocket server connecting messaging platforms</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node highlight">
+          <div class="arch-label">Agent Runtime</div>
+          <div class="arch-desc">AI loop: context, model, tool calls, state</div>
+        </div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node">
+          <div class="arch-label">Actions</div>
+          <div class="arch-desc">Email, Calendar, Flights, Files, APIs &hellip;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get Started Section -->
+  <section id="setup" class="setup">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get started in 60 seconds</h2>
+        <p>All you need is Docker and a machine that stays on.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Run the container</h3>
+            <div class="code-block">
+              <code>docker run -d --name openclaw -p 3000:3000 openclaw/openclaw:latest</code>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Open the dashboard</h3>
+            <p>Navigate to <strong>http://localhost:3000</strong> and complete the setup wizard.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Connect your platforms</h3>
+            <p>Link WhatsApp, Telegram, Slack, or any supported messaging app. Start talking to your AI.</p>
+          </div>
+        </div>
+      </div>
+      <div class="deploy-options">
+        <h3>Recommended hosting</h3>
+        <div class="deploy-grid">
+          <div class="deploy-card">
+            <strong>Hetzner</strong>
+            <span class="deploy-price">&euro;5/mo</span>
+          </div>
+          <div class="deploy-card">
+            <strong>DigitalOcean</strong>
+            <span class="deploy-price">$6/mo</span>
+          </div>
+          <div class="deploy-card">
+            <strong>AWS Lightsail</strong>
+            <span class="deploy-price">$5/mo</span>
+          </div>
+          <div class="deploy-card">
+            <strong>ClawBox</strong>
+            <span class="deploy-price">Hardware</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations Section -->
+  <section id="integrations" class="integrations">
+    <div class="container">
+      <div class="section-header">
+        <h2>Connects to everything</h2>
+        <p>One unified AI assistant across all your platforms.</p>
+      </div>
+      <div class="integrations-marquee">
+        <div class="marquee-track">
+          <span class="integration-pill">WhatsApp</span>
+          <span class="integration-pill">Telegram</span>
+          <span class="integration-pill">Slack</span>
+          <span class="integration-pill">Discord</span>
+          <span class="integration-pill">Signal</span>
+          <span class="integration-pill">iMessage</span>
+          <span class="integration-pill">Microsoft Teams</span>
+          <span class="integration-pill">Google Chat</span>
+          <span class="integration-pill">Gmail</span>
+          <span class="integration-pill">Google Calendar</span>
+          <span class="integration-pill">WhatsApp</span>
+          <span class="integration-pill">Telegram</span>
+          <span class="integration-pill">Slack</span>
+          <span class="integration-pill">Discord</span>
+          <span class="integration-pill">Signal</span>
+          <span class="integration-pill">iMessage</span>
+          <span class="integration-pill">Microsoft Teams</span>
+          <span class="integration-pill">Google Chat</span>
+          <span class="integration-pill">Gmail</span>
+          <span class="integration-pill">Google Calendar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="logo-icon">&#129438;</span>
+        <span class="logo-text">OpenClaw</span>
+        <p class="footer-tagline">Your personal AI server.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Project</h4>
+          <a href="https://github.com/openclaw/openclaw" target="_blank">GitHub</a>
+          <a href="https://docs.openclaw.ai" target="_blank">Documentation</a>
+          <a href="#">Changelog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#">Discord</a>
+          <a href="#">Reddit</a>
+          <a href="#">Twitter</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">Blog</a>
+          <a href="#">Plugins</a>
+          <a href="#">ClawBox</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 OpenClaw. Open source under MIT License.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

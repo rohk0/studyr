@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studyr — AI study tool for sources, flashcards, quizzes & chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Landing -->
+  <div id="landing" class="view landing-view">
+    <nav class="top-nav">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Studyr</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#how" class="nav-link">How it works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <button id="openAppBtn" class="btn btn-primary">Open App →</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="pill">All-in-one · AI-powered · Yours</div>
+        <h1>Study smarter.<br /><span class="grad">From any source.</span></h1>
+        <p class="hero-sub">Drop in PDFs, pasted text, or a URL. Studyr turns your material into summaries, flashcards, quizzes, study guides, and a chat that answers with citations — or finds you new sources when you're missing some.</p>
+        <div class="hero-ctas">
+          <button id="heroStart" class="btn btn-primary btn-lg">Start Studying →</button>
+          <a href="#features" class="btn btn-ghost btn-lg">See features</a>
+        </div>
+        <div class="hero-demo">
+          <div class="demo-card">
+            <div class="demo-head">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="demo-title">Photosynthesis — Biology 101</span>
+            </div>
+            <div class="demo-body">
+              <div class="demo-col">
+                <div class="demo-label">Sources</div>
+                <div class="demo-item">📄 chapter-4.pdf</div>
+                <div class="demo-item">🔗 khanacademy.org/...</div>
+                <div class="demo-item">✍️ Lecture notes</div>
+              </div>
+              <div class="demo-arrow">→</div>
+              <div class="demo-col">
+                <div class="demo-label">Generated</div>
+                <div class="demo-item green">✓ 12-card flashcard deck</div>
+                <div class="demo-item green">✓ 8-question quiz</div>
+                <div class="demo-item green">✓ Study guide</div>
+                <div class="demo-item green">✓ Mind map</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="features" class="feature-section">
+      <div class="section-title">
+        <h2>One input. Every study format.</h2>
+        <p>Everything you'd build by hand — generated in seconds.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="f-card"><div class="f-icon">📚</div><h3>Summaries</h3><p>Clean, structured notes from long PDFs, articles, or transcripts.</p></div>
+        <div class="f-card"><div class="f-icon">🃏</div><h3>Flashcards</h3><p>Q&amp;A decks with spaced-review flip cards, ready to study.</p></div>
+        <div class="f-card"><div class="f-icon">📝</div><h3>Quizzes</h3><p>Multiple-choice tests with instant scoring and explanations.</p></div>
+        <div class="f-card"><div class="f-icon">💬</div><h3>Chat w/ sources</h3><p>Ask questions — answers cite the exact source they came from.</p></div>
+        <div class="f-card"><div class="f-icon">🧭</div><h3>Study guide</h3><p>Exam-ready outline grouped by topic, key terms bolded.</p></div>
+        <div class="f-card"><div class="f-icon">🔍</div><h3>Find sources</h3><p>Missing material? AI suggests credible readings on your topic.</p></div>
+        <div class="f-card"><div class="f-icon">🗺️</div><h3>Mind map</h3><p>Visual concept tree so you can see how ideas connect.</p></div>
+        <div class="f-card"><div class="f-icon">🔐</div><h3>Private</h3><p>Notebooks live in your browser. Your API key, your data.</p></div>
+      </div>
+    </section>
+
+    <section id="how" class="how-section">
+      <div class="section-title">
+        <h2>How it works</h2>
+        <p>Three steps from blank page to exam-ready.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Add your sources</h3><p>Paste text, upload files, drop in a link, or have AI find credible sources for a topic.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Generate</h3><p>One click turns everything into flashcards, quizzes, summaries, guides, and more.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Chat &amp; review</h3><p>Ask questions with citations, run quizzes until you master the material.</p></div>
+      </div>
+      <div class="cta-wrap">
+        <button id="ctaStart" class="btn btn-primary btn-lg">Open Studyr →</button>
+      </div>
+    </section>
+
+    <footer class="landing-foot">
+      <span>© 2026 Studyr · Your AI study companion</span>
+    </footer>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="view app-view hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Studyr</span>
+      </div>
+      <button id="newNotebookBtn" class="btn btn-primary btn-block">+ New Notebook</button>
+      <div class="sidebar-label">Notebooks</div>
+      <div id="notebookList" class="notebook-list"></div>
+      <div class="sidebar-foot">
+        <button id="settingsBtn" class="btn btn-ghost btn-block">⚙️ Settings</button>
+        <button id="backHomeBtn" class="btn btn-ghost btn-block">← Landing</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📓</div>
+        <h2>No notebook selected</h2>
+        <p>Create a new notebook or pick one from the sidebar to start studying.</p>
+        <button id="emptyNewBtn" class="btn btn-primary">+ Create a Notebook</button>
+      </div>
+
+      <!-- Notebook -->
+      <div id="notebook" class="notebook hidden">
+        <header class="notebook-head">
+          <input id="notebookTitle" class="notebook-title" placeholder="Untitled notebook" />
+          <div class="notebook-actions">
+            <button id="deleteNotebookBtn" class="btn btn-ghost btn-sm">🗑 Delete</button>
+          </div>
+        </header>
+
+        <div class="notebook-cols">
+          <!-- SOURCES -->
+          <section class="col col-sources">
+            <div class="col-head">
+              <h3>Sources</h3>
+              <span id="sourceCount" class="badge-num">0</span>
+            </div>
+            <div class="source-adders">
+              <button class="chip" data-add="text">✍️ Paste text</button>
+              <button class="chip" data-add="file">📄 Upload</button>
+              <button class="chip" data-add="url">🔗 URL</button>
+              <button class="chip chip-accent" data-add="find">🔎 Find for me</button>
+            </div>
+            <input id="fileInput" type="file" accept=".txt,.md,.pdf,.rtf,text/*" multiple class="hidden" />
+            <div id="sourceList" class="source-list"></div>
+          </section>
+
+          <!-- TOOLS + OUTPUT -->
+          <section class="col col-tools">
+            <div class="tool-bar">
+              <button class="tool-btn" data-tool="summary">📚 Summary</button>
+              <button class="tool-btn" data-tool="flashcards">🃏 Flashcards</button>
+              <button class="tool-btn" data-tool="quiz">📝 Quiz</button>
+              <button class="tool-btn" data-tool="guide">🧭 Study Guide</button>
+              <button class="tool-btn" data-tool="concepts">🔑 Key Concepts</button>
+              <button class="tool-btn" data-tool="mindmap">🗺️ Mind Map</button>
+            </div>
+            <div id="toolOutput" class="tool-output">
+              <div class="tool-empty">
+                <p>Pick a tool above to generate study materials from your sources.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHAT -->
+          <section class="col col-chat">
+            <div class="col-head">
+              <h3>Chat with sources</h3>
+            </div>
+            <div id="chatLog" class="chat-log">
+              <div class="chat-empty">Ask anything about your sources. Answers will cite the source used.</div>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" type="text" placeholder="Ask a question…" autocomplete="off" />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Settings</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">AI Provider</label>
+        <select id="providerSel" class="field">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI (GPT)</option>
+          <option value="demo">Demo mode (offline, fake output)</option>
+        </select>
+
+        <label class="field-label">API Key</label>
+        <input id="apiKeyInput" type="password" class="field" placeholder="sk-..." />
+        <p class="field-hint">Stored only in your browser (localStorage). Never sent to any server except the provider you pick.</p>
+
+        <label class="field-label">Model</label>
+        <input id="modelInput" type="text" class="field" placeholder="claude-sonnet-4-6 or gpt-4o-mini" />
+
+        <div class="modal-actions">
+          <button id="saveSettingsBtn" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Text Source Modal -->
+  <div id="textModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Paste text</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="textTitle" type="text" class="field" placeholder="Title (e.g. Lecture 4 notes)" />
+        <textarea id="textBody" class="field field-area" rows="10" placeholder="Paste your notes, transcript, or article text…"></textarea>
+        <div class="modal-actions">
+          <button id="saveTextBtn" class="btn btn-primary">Add source</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL Modal -->
+  <div id="urlModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Add from URL</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="urlInput" type="url" class="field" placeholder="https://en.wikipedia.org/wiki/Photosynthesis" />
+        <p class="field-hint">We'll try to fetch the page text. Some sites block cross-origin reads — if it fails, just paste the text instead.</p>
+        <div class="modal-actions">
+          <button id="fetchUrlBtn" class="btn btn-primary">Fetch &amp; add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Find Sources Modal -->
+  <div id="findModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Find sources with AI</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="findTopic" type="text" class="field" placeholder="e.g. Mitochondrial ATP synthesis for intro biology" />
+        <p class="field-hint">AI suggests credible readings on your topic with short summaries. Pick the ones you want to add.</p>
+        <div class="modal-actions">
+          <button id="runFindBtn" class="btn btn-primary">Suggest sources</button>
+        </div>
+        <div id="findResults" class="find-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
